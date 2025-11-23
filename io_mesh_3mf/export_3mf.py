@@ -68,11 +68,12 @@ class Export3MF(bpy.types.Operator, bpy_extras.io_utils.ExportHelper):
         min=0,
         max=12)
 
-    def __init__(self):
+    def __init__(self, *args, **kwargs):
         """
         Initialize some fields with defaults before starting.
+        Accepts additional arguments for Blender 5.0 compatibility.
         """
-        super().__init__()
+        super().__init__(*args, **kwargs)
         self.next_resource_id = 1  # Which resource ID to generate for the next object.
         self.num_written = 0  # How many objects we've written to the file.
         self.material_resource_id = -1  # We write one material. This is the resource ID of that material.
@@ -181,14 +182,16 @@ class Export3MF(bpy.types.Operator, bpy_extras.io_utils.ExportHelper):
         """
         scale = self.global_scale
 
-        if context.scene.unit_settings.scale_length != 0:
-            scale *= context.scene.unit_settings.scale_length  # Apply the global scale of the units in Blender.
+        blender_unit_to_metre = context.scene.unit_settings.scale_length
+        if blender_unit_to_metre == 0:  # Fallback for special cases.
+            blender_unit = context.scene.unit_settings.length_unit
+            blender_unit_to_metre = blender_to_metre[blender_unit]
 
         threemf_unit = MODEL_DEFAULT_UNIT
-        blender_unit = context.scene.unit_settings.length_unit
-        scale /= threemf_to_metre[threemf_unit]  # Convert 3MF units to metre.
-        scale *= blender_to_metre[blender_unit]  # Convert metre to Blender's units.
+        threemf_unit_to_metre = threemf_to_metre[threemf_unit]
 
+        # Compute the scale factor between Blender units and 3MF units.
+        scale *= blender_unit_to_metre / threemf_unit_to_metre
         return scale
 
     def write_materials(self, resources_element, blender_objects):
@@ -263,6 +266,9 @@ class Export3MF(bpy.types.Operator, bpy_extras.io_utils.ExportHelper):
 
         build_element = xml.etree.ElementTree.SubElement(root, f"{{{MODEL_NAMESPACE}}}build")
         for blender_object in blender_objects:
+            # Skip objects disabled in renderers
+            if blender_object.hide_render:
+                continue
             if blender_object.parent is not None:
                 continue  # Only write objects that have no parent, since we'll get the child objects recursively.
             if blender_object.type not in {'MESH', 'EMPTY'}:
@@ -275,7 +281,7 @@ class Export3MF(bpy.types.Operator, bpy_extras.io_utils.ExportHelper):
             item_element.attrib[f"{{{MODEL_NAMESPACE}}}objectid"] = str(objectid)
             mesh_transformation = transformation @ mesh_transformation
             if mesh_transformation != mathutils.Matrix.Identity(4):
-                item_element.attrib[f"{{{MODEL_NAMESPACE}}}transform"] =\
+                item_element.attrib[f"{{{MODEL_NAMESPACE}}}transform"] = \
                     self.format_transformation(mesh_transformation)
 
             metadata = Metadata()
