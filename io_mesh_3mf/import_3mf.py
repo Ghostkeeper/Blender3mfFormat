@@ -38,7 +38,7 @@ ResourceObject = collections.namedtuple("ResourceObject", [
     "materials",
     "components",
     "metadata"])
-Component = collections.namedtuple("Component", ["resource_object", "transformation"])
+Component = collections.namedtuple("Component", ["resource_object", "path", "transformation"])
 ResourceMaterial = collections.namedtuple("ResourceMaterial", ["name", "color"])
 
 
@@ -60,11 +60,11 @@ class Import3MF(bpy.types.Operator, bpy_extras.io_utils.ImportHelper):
     directory: bpy.props.StringProperty(subtype='DIR_PATH')
     global_scale: bpy.props.FloatProperty(name="Scale", default=1.0, soft_min=0.001, soft_max=1000.0, min=1e-6, max=1e6)
 
-    def __init__(self):
+    def __init__(self, *args, **kwargs):
         """
         Initializes the importer with empty fields.
         """
-        super().__init__()
+        super().__init__(*args, **kwargs)
         self.resource_objects = {}  # Dictionary mapping resource IDs to ResourceObjects.
 
         # Dictionary mapping resource IDs to dictionaries mapping indexes to ResourceMaterial objects.
@@ -116,12 +116,21 @@ class Import3MF(bpy.types.Operator, bpy_extras.io_utils.ImportHelper):
             annotations.add_content_types(files_by_content_type)
             self.must_preserve(files_by_content_type, annotations)
 
-            # Read the model data.
+            # Reset the resource tables for this archive. Resources are keyed by (model file path, ID) so that the
+            # production extension can refer to objects that are stored in other model files within the same archive.
+            self.resource_objects = {}
+            self.resource_materials = {}
+
+            # First pass: parse every model file in the archive and read all of its resources into the shared tables.
+            # This must happen before building, because (with the production extension) a build item or component in one
+            # model file can refer to an object defined in another model file.
+            model_roots = []  # Tuples of (archive-internal path, XML root element) for each readable model file.
             for model_file in files_by_content_type.get(MODEL_MIMETYPE, []):
+                model_path = model_file.name  # Path of this model file within the archive.
                 try:
                     document = xml.etree.ElementTree.ElementTree(file=model_file)
                 except xml.etree.ElementTree.ParseError as e:
-                    log.error(f"3MF document in {path} is malformed: {str(e)}")
+                    log.error(f"3MF document {model_path} in {path} is malformed: {str(e)}")
                     continue
                 if document is None:
                     # This file is corrupt or we can't read it. There is no error code to communicate this to Blender
@@ -129,23 +138,27 @@ class Import3MF(bpy.types.Operator, bpy_extras.io_utils.ImportHelper):
                     continue  # Leave the scene empty / skip this file.
                 root = document.getroot()
                 if not self.is_supported(root.attrib.get("requiredextensions", "")):
-                    log.warning(f"3MF document in {path} requires unknown extensions.")
+                    log.warning(f"3MF document {model_path} in {path} requires unknown extensions.")
                     # Still continue processing even though the spec says not to. Our aim is to retrieve whatever
                     # information we can.
 
+                self.read_materials(root, model_path)
+                self.read_objects(root, model_path)
+                model_roots.append((model_path, root))
+
+            # Second pass: read the metadata and build the scene from the build items. Normally only the root model file
+            # contains a <build> element; the objects it refers to may live in any of the model files read above.
+            for model_path, root in model_roots:
                 scale_unit = self.unit_scale(context, root)
-                self.resource_objects = {}
-                self.resource_materials = {}
                 scene_metadata = self.read_metadata(root, scene_metadata)
-                self.read_materials(root)
-                self.read_objects(root)
-                self.build_items(root, scale_unit)
+                self.build_items(root, scale_unit, model_path)
 
         scene_metadata.store(bpy.context.scene)
         annotations.store()
 
         # Zoom the camera to view the imported objects.
-        for area in bpy.context.screen.areas:
+        # bpy.context.screen can be None when importing from a script/headless context, so guard against it.
+        for area in (bpy.context.screen.areas if bpy.context.screen else []):
             if area.type == 'VIEW_3D':
                 for region in area.regions:
                     if region.type == 'WINDOW':
@@ -388,12 +401,14 @@ class Import3MF(bpy.types.Operator, bpy_extras.io_utils.ImportHelper):
 
         return metadata
 
-    def read_materials(self, root):
+    def read_materials(self, root, model_path):
         """
         Read out all of the material resources from the 3MF document.
 
         The materials will be stored in `self.resource_materials` until it gets used to build the items.
         :param root: The root of an XML document that may contain materials.
+        :param model_path: The path of this model file within the archive. Material resources are keyed by this path
+        together with their resource ID, because IDs are only unique within a single model file.
         """
         for basematerials_item in root.iterfind("./3mf:resources/3mf:basematerials", MODEL_NAMESPACES):
             try:
@@ -401,12 +416,12 @@ class Import3MF(bpy.types.Operator, bpy_extras.io_utils.ImportHelper):
             except KeyError:
                 log.warning("Encountered a basematerials item without resource ID.")
                 continue  # Need to have an ID, or no item can reference to the materials. Skip this one.
-            if material_id in self.resource_materials:
+            if (model_path, material_id) in self.resource_materials:
                 log.warning(f"Duplicate material ID: {material_id}")
                 continue
 
             # Use a dictionary mapping indices to resources, because some indices may be skipped due to being invalid.
-            self.resource_materials[material_id] = {}
+            self.resource_materials[(model_path, material_id)] = {}
             index = 0
 
             # "Base" must be the stupidest name for a material resource. Oh well.
@@ -432,18 +447,20 @@ class Import3MF(bpy.types.Operator, bpy_extras.io_utils.ImportHelper):
                         color = None  # Don't add a color for this material.
 
                 # Input is valid. Create a resource.
-                self.resource_materials[material_id][index] = ResourceMaterial(name=name, color=color)
+                self.resource_materials[(model_path, material_id)][index] = ResourceMaterial(name=name, color=color)
                 index += 1
 
-            if len(self.resource_materials[material_id]) == 0:
-                del self.resource_materials[material_id]  # Don't leave empty material sets hanging.
+            if len(self.resource_materials[(model_path, material_id)]) == 0:
+                del self.resource_materials[(model_path, material_id)]  # Don't leave empty material sets hanging.
 
-    def read_objects(self, root):
+    def read_objects(self, root, model_path):
         """
         Reads all repeatable build objects from the resources of an XML root node.
 
         This stores them in the resource_objects field.
         :param root: The root node of a 3dmodel.model XML file.
+        :param model_path: The path of this model file within the archive. Object resources are keyed by this path
+        together with their resource ID, because IDs are only unique within a single model file.
         """
         for object_node in root.iterfind("./3mf:resources/3mf:object", MODEL_NAMESPACES):
             try:
@@ -458,7 +475,7 @@ class Import3MF(bpy.types.Operator, bpy_extras.io_utils.ImportHelper):
             if pid is not None and pindex is not None:
                 try:
                     index = int(pindex)
-                    material = self.resource_materials[pid][index]
+                    material = self.resource_materials[(model_path, pid)][index]
                 except KeyError:
                     log.warning(
                         f"Object with ID {objectid} refers to material collection {pid} with index {pindex}"
@@ -467,8 +484,8 @@ class Import3MF(bpy.types.Operator, bpy_extras.io_utils.ImportHelper):
                     log.warning(f"Object with ID {objectid} specifies material index {pindex}, which is not integer.")
 
             vertices = self.read_vertices(object_node)
-            triangles, materials = self.read_triangles(object_node, material, pid)
-            components = self.read_components(object_node)
+            triangles, materials = self.read_triangles(object_node, material, pid, model_path)
+            components = self.read_components(object_node, model_path)
             metadata = Metadata()
             for metadata_node in object_node.iterfind("./3mf:metadatagroup", MODEL_NAMESPACES):
                 metadata = self.read_metadata(metadata_node, metadata)
@@ -486,7 +503,7 @@ class Import3MF(bpy.types.Operator, bpy_extras.io_utils.ImportHelper):
                 datatype="xs:string",
                 value=object_node.attrib.get("type", "model"))
 
-            self.resource_objects[objectid] = ResourceObject(
+            self.resource_objects[(model_path, objectid)] = ResourceObject(
                 vertices=vertices,
                 triangles=triangles,
                 materials=materials,
@@ -523,7 +540,7 @@ class Import3MF(bpy.types.Operator, bpy_extras.io_utils.ImportHelper):
             result.append((x, y, z))
         return result
 
-    def read_triangles(self, object_node, default_material, material_pid):
+    def read_triangles(self, object_node, default_material, material_pid, model_path):
         """
         Reads out the triangles from an XML node of an object.
 
@@ -555,7 +572,7 @@ class Import3MF(bpy.types.Operator, bpy_extras.io_utils.ImportHelper):
                     material = default_material
                 else:
                     try:
-                        material = self.resource_materials[pid][int(p1)]
+                        material = self.resource_materials[(model_path, pid)][int(p1)]
                     except KeyError as e:
                         # Sorry. It's hard to give an exception more specific than this.
                         log.warning(f"Material {e} is missing.")
@@ -574,13 +591,15 @@ class Import3MF(bpy.types.Operator, bpy_extras.io_utils.ImportHelper):
                 continue  # No fallback this time. Leave out the entire triangle.
         return vertices, materials
 
-    def read_components(self, object_node):
+    def read_components(self, object_node, model_path):
         """
         Reads out the components from an XML node of an object.
 
         These components refer to other resource objects, with a transformation applied. They will eventually appear in
         the scene as sub-objects.
         :param object_node: An <object> element from the 3dmodel.model file.
+        :param model_path: The path of the model file this component is defined in. Used as the default location of the
+        referenced object when the production extension's `path` attribute is absent.
         :return: List of components in this object node.
         """
         result = []
@@ -589,9 +608,15 @@ class Import3MF(bpy.types.Operator, bpy_extras.io_utils.ImportHelper):
                 objectid = component_node.attrib["objectid"]
             except KeyError:  # ID is required.
                 continue  # Ignore this invalid component.
+            # Production extension: the referenced object may live in a different model file within the archive.
+            component_path = component_node.attrib.get(f"{{{PRODUCTION_NAMESPACE}}}path")
+            if component_path:
+                component_path = component_path.lstrip("/")  # Archive paths from zipfile have no leading slash.
+            else:
+                component_path = model_path  # Same model file as the component itself.
             transform = self.parse_transformation(component_node.attrib.get("transform", ""))
 
-            result.append(Component(resource_object=objectid, transformation=transform))
+            result.append(Component(resource_object=objectid, path=component_path, transformation=transform))
         return result
 
     def parse_transformation(self, transformation_str):
@@ -635,20 +660,22 @@ class Import3MF(bpy.types.Operator, bpy_extras.io_utils.ImportHelper):
             result[row][col] = component_float
         return result
 
-    def build_items(self, root, scale_unit):
+    def build_items(self, root, scale_unit, model_path):
         """
         Builds the scene. This places objects with certain transformations in
         the scene.
         :param root: The root node of the 3dmodel.model XML document.
         :param scale_unit: The scale to apply for the units of the model to be
         transformed to Blender's units, as a float ratio.
+        :param model_path: The path of this model file within the archive. Build items refer to objects within this same
+        model file.
         :return: A sequence of Blender Objects that need to be placed in the
         scene. Each mesh gets transformed appropriately.
         """
         for build_item in root.iterfind("./3mf:build/3mf:item", MODEL_NAMESPACES):
             try:
                 objectid = build_item.attrib["objectid"]
-                resource_object = self.resource_objects[objectid]
+                resource_object = self.resource_objects[(model_path, objectid)]
             except KeyError:  # ID is required, and it must be in the available resource_objects.
                 log.warning("Encountered build item without object ID.")
                 continue  # Ignore this invalid item.
@@ -666,7 +693,7 @@ class Import3MF(bpy.types.Operator, bpy_extras.io_utils.ImportHelper):
             transform = mathutils.Matrix.Scale(scale_unit, 4)
             transform @= self.parse_transformation(build_item.attrib.get("transform", ""))
 
-            self.build_object(resource_object, transform, metadata, [objectid])
+            self.build_object(resource_object, transform, metadata, [(model_path, objectid)])
 
     def build_object(self, resource_object, transformation, metadata, objectid_stack_trace, parent=None):
         """
@@ -738,16 +765,18 @@ class Import3MF(bpy.types.Operator, bpy_extras.io_utils.ImportHelper):
 
         # Recurse for all components.
         for component in resource_object.components:
-            if component.resource_object in objectid_stack_trace:
+            # Components are identified by the model file they live in together with their resource ID.
+            component_key = (component.path, component.resource_object)
+            if component_key in objectid_stack_trace:
                 # These object IDs refer to each other in a loop. Don't go in there!
                 log.warning(f"Recursive components in object ID: {component.resource_object}")
                 continue
             try:
-                child_object = self.resource_objects[component.resource_object]
+                child_object = self.resource_objects[component_key]
             except KeyError:  # Invalid resource ID. Doesn't exist!
-                log.warning(f"Build item with unknown resource ID: {component.resource_object}")
+                log.warning(f"Build item with unknown resource ID: {component.resource_object} in {component.path}")
                 continue
             transform = transformation @ component.transformation  # Apply the child's transformation and pass it on.
-            objectid_stack_trace.append(component.resource_object)
+            objectid_stack_trace.append(component_key)
             self.build_object(child_object, transform, metadata, objectid_stack_trace, parent=blender_object)
             objectid_stack_trace.pop()
