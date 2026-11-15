@@ -1,0 +1,979 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="API Discovery" href="discovery.html"><link rel="prev" title="Recipes" href="recipes.html">
+
+    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>Core API - 3MF Format API — v1.4.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #6d5cae;
+  --color-brand-content: #6d5cae;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #9bb8d3;
+  --color-brand-content: #9bb8d3;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #9bb8d3;
+  --color-brand-content: #9bb8d3;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">3MF Format API — v1.4.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  <span class="sidebar-brand-text">3MF Format API — v1.4.0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="guide.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mixed-filaments.html">Orca / Bambu Mixed-Filament Authoring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes.html">Recipes</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Core API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="discovery.html">API Discovery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="building-blocks.html">Building Blocks</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="core-api">
+<h1>Core API<a class="headerlink" href="#core-api" title="Link to this heading">¶</a></h1>
+<p>The public API lives in <a class="reference internal" href="#module-io_mesh_3mf.api" title="io_mesh_3mf.api: Programmatic 3MF import, export, and inspection."><code class="xref py py-mod docutils literal notranslate"><span class="pre">io_mesh_3mf.api</span></code></a>.  All functions return
+lightweight result dataclasses — they never raise exceptions for normal
+failures (corrupt files, empty scenes, etc.).</p>
+<section id="version-capabilities">
+<span id="module-io_mesh_3mf.api"></span><h2>Version &amp; Capabilities<a class="headerlink" href="#version-capabilities" title="Link to this heading">¶</a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.API_VERSION">
+<span class="sig-name descname"><span class="pre">API_VERSION</span></span><a class="headerlink" href="#io_mesh_3mf.api.API_VERSION" title="Link to this definition">¶</a></dt>
+<dd><p>API version following semantic versioning (MAJOR.MINOR.PATCH).
+- MAJOR: Breaking changes to existing functions/signatures
+- MINOR: New features, backward-compatible
+- PATCH: Bug fixes only</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.API_VERSION_STRING">
+<span class="sig-name descname"><span class="pre">API_VERSION_STRING</span></span><a class="headerlink" href="#io_mesh_3mf.api.API_VERSION_STRING" title="Link to this definition">¶</a></dt>
+<dd><p>Human-readable version string</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.API_CAPABILITIES">
+<span class="sig-name descname"><span class="pre">API_CAPABILITIES</span></span><a class="headerlink" href="#io_mesh_3mf.api.API_CAPABILITIES" title="Link to this definition">¶</a></dt>
+<dd><p>Capability flags for feature detection. Other addons can check these
+to determine what functionality is available without version parsing.</p>
+</dd></dl>
+
+</section>
+<section id="result-dataclasses">
+<h2>Result Dataclasses<a class="headerlink" href="#result-dataclasses" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.ImportResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ImportResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'FINISHED'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_loaded</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objects</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">warnings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/io_mesh_3mf/api.html#ImportResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#io_mesh_3mf.api.ImportResult" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Return value from <a class="reference internal" href="#io_mesh_3mf.api.import_3mf" title="io_mesh_3mf.api.import_3mf"><code class="xref py py-func docutils literal notranslate"><span class="pre">import_3mf()</span></code></a>.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.ImportResult.status">
+<span class="sig-name descname"><span class="pre">status</span></span><a class="headerlink" href="#io_mesh_3mf.api.ImportResult.status" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">&quot;FINISHED&quot;</span></code> on success, <code class="docutils literal notranslate"><span class="pre">&quot;CANCELLED&quot;</span></code> on failure.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.ImportResult.num_loaded">
+<span class="sig-name descname"><span class="pre">num_loaded</span></span><a class="headerlink" href="#io_mesh_3mf.api.ImportResult.num_loaded" title="Link to this definition">¶</a></dt>
+<dd><p>Number of objects successfully imported.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.ImportResult.objects">
+<span class="sig-name descname"><span class="pre">objects</span></span><a class="headerlink" href="#io_mesh_3mf.api.ImportResult.objects" title="Link to this definition">¶</a></dt>
+<dd><p>list of <code class="docutils literal notranslate"><span class="pre">bpy.types.Object</span></code> instances created during import.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)">list</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.ImportResult.warnings">
+<span class="sig-name descname"><span class="pre">warnings</span></span><a class="headerlink" href="#io_mesh_3mf.api.ImportResult.warnings" title="Link to this definition">¶</a></dt>
+<dd><p>Accumulated warning messages (if any).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)">list</a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.ExportResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ExportResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'FINISHED'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_written</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filepath</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">warnings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/io_mesh_3mf/api.html#ExportResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#io_mesh_3mf.api.ExportResult" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Return value from <a class="reference internal" href="#io_mesh_3mf.api.export_3mf" title="io_mesh_3mf.api.export_3mf"><code class="xref py py-func docutils literal notranslate"><span class="pre">export_3mf()</span></code></a>.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.ExportResult.status">
+<span class="sig-name descname"><span class="pre">status</span></span><a class="headerlink" href="#io_mesh_3mf.api.ExportResult.status" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">&quot;FINISHED&quot;</span></code> on success, <code class="docutils literal notranslate"><span class="pre">&quot;CANCELLED&quot;</span></code> on failure.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.ExportResult.num_written">
+<span class="sig-name descname"><span class="pre">num_written</span></span><a class="headerlink" href="#io_mesh_3mf.api.ExportResult.num_written" title="Link to this definition">¶</a></dt>
+<dd><p>Number of objects written to the archive.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.ExportResult.filepath">
+<span class="sig-name descname"><span class="pre">filepath</span></span><a class="headerlink" href="#io_mesh_3mf.api.ExportResult.filepath" title="Link to this definition">¶</a></dt>
+<dd><p>Absolute path of the written <code class="docutils literal notranslate"><span class="pre">.3mf</span></code> file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.ExportResult.warnings">
+<span class="sig-name descname"><span class="pre">warnings</span></span><a class="headerlink" href="#io_mesh_3mf.api.ExportResult.warnings" title="Link to this definition">¶</a></dt>
+<dd><p>Accumulated warning messages (if any).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)">list</a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.InspectResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">InspectResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'OK'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">error_message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict[str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">str]</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objects</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">materials</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">textures</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extensions_used</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#set" title="(in Python v3.15)"><span class="pre">set</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vendor_format</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">archive_files</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objects</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_triangles_total</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_vertices_total</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">part_subtypes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">warnings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/io_mesh_3mf/api.html#InspectResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#io_mesh_3mf.api.InspectResult" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Return value from <a class="reference internal" href="#io_mesh_3mf.api.inspect_3mf" title="io_mesh_3mf.api.inspect_3mf"><code class="xref py py-func docutils literal notranslate"><span class="pre">inspect_3mf()</span></code></a>.</p>
+<p>A lightweight summary of a 3MF archive’s contents, extracted <em>without</em>
+creating any Blender objects or materials.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.InspectResult.status">
+<span class="sig-name descname"><span class="pre">status</span></span><a class="headerlink" href="#io_mesh_3mf.api.InspectResult.status" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">&quot;OK&quot;</span></code> on success, <code class="docutils literal notranslate"><span class="pre">&quot;ERROR&quot;</span></code> on failure.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.InspectResult.error_message">
+<span class="sig-name descname"><span class="pre">error_message</span></span><a class="headerlink" href="#io_mesh_3mf.api.InspectResult.error_message" title="Link to this definition">¶</a></dt>
+<dd><p>Human-readable error string when <code class="docutils literal notranslate"><span class="pre">status</span> <span class="pre">==</span> <span class="pre">&quot;ERROR&quot;</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.InspectResult.unit">
+<span class="sig-name descname"><span class="pre">unit</span></span><a class="headerlink" href="#io_mesh_3mf.api.InspectResult.unit" title="Link to this definition">¶</a></dt>
+<dd><p>The unit declared in the model file (<code class="docutils literal notranslate"><span class="pre">&quot;millimeter&quot;</span></code> etc.).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.InspectResult.metadata">
+<span class="sig-name descname"><span class="pre">metadata</span></span><a class="headerlink" href="#io_mesh_3mf.api.InspectResult.metadata" title="Link to this definition">¶</a></dt>
+<dd><p>Top-level <code class="docutils literal notranslate"><span class="pre">&lt;metadata&gt;</span></code> key/value pairs from the model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)">dict</a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a>, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.InspectResult.objects">
+<span class="sig-name descname"><span class="pre">objects</span></span><a class="headerlink" href="#io_mesh_3mf.api.InspectResult.objects" title="Link to this definition">¶</a></dt>
+<dd><p>Per-object summary dicts with keys:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;id&quot;</span></code> — resource ID string</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;name&quot;</span></code> — object name (or <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> if unnamed)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;type&quot;</span></code> — object type attribute (<code class="docutils literal notranslate"><span class="pre">&quot;model&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;solidsupport&quot;</span></code> / …)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;num_vertices&quot;</span></code> — vertex count</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;num_triangles&quot;</span></code> — triangle count</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;num_components&quot;</span></code> — number of component references</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;has_materials&quot;</span></code> — whether face materials are present</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;has_segmentation&quot;</span></code> — whether MMU paint segmentation is present</p></li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)">list</a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)">dict</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.InspectResult.materials">
+<span class="sig-name descname"><span class="pre">materials</span></span><a class="headerlink" href="#io_mesh_3mf.api.InspectResult.materials" title="Link to this definition">¶</a></dt>
+<dd><p>Per-material-group summary dicts with keys:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;id&quot;</span></code> — resource ID string</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;type&quot;</span></code> — <code class="docutils literal notranslate"><span class="pre">&quot;basematerials&quot;</span></code> | <code class="docutils literal notranslate"><span class="pre">&quot;colorgroup&quot;</span></code> | <code class="docutils literal notranslate"><span class="pre">&quot;texture2dgroup&quot;</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;count&quot;</span></code> — number of entries in the group</p></li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)">list</a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)">dict</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.InspectResult.textures">
+<span class="sig-name descname"><span class="pre">textures</span></span><a class="headerlink" href="#io_mesh_3mf.api.InspectResult.textures" title="Link to this definition">¶</a></dt>
+<dd><p>Per-texture summary dicts with keys:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;id&quot;</span></code> — resource ID string</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;path&quot;</span></code> — internal archive path</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;contenttype&quot;</span></code> — MIME type string</p></li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)">list</a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)">dict</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.InspectResult.extensions_used">
+<span class="sig-name descname"><span class="pre">extensions_used</span></span><a class="headerlink" href="#io_mesh_3mf.api.InspectResult.extensions_used" title="Link to this definition">¶</a></dt>
+<dd><p>set of namespace URIs for extensions referenced
+in the model’s <code class="docutils literal notranslate"><span class="pre">requiredextensions</span></code> / <code class="docutils literal notranslate"><span class="pre">recommendedextensions</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#set" title="(in Python v3.15)">set</a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.InspectResult.vendor_format">
+<span class="sig-name descname"><span class="pre">vendor_format</span></span><a class="headerlink" href="#io_mesh_3mf.api.InspectResult.vendor_format" title="Link to this definition">¶</a></dt>
+<dd><p>Detected slicer vendor format (<code class="docutils literal notranslate"><span class="pre">&quot;orca&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">None</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a> | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.InspectResult.archive_files">
+<span class="sig-name descname"><span class="pre">archive_files</span></span><a class="headerlink" href="#io_mesh_3mf.api.InspectResult.archive_files" title="Link to this definition">¶</a></dt>
+<dd><p>list of all file paths inside the ZIP archive.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)">list</a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.InspectResult.num_objects">
+<span class="sig-name descname"><span class="pre">num_objects</span></span><a class="headerlink" href="#io_mesh_3mf.api.InspectResult.num_objects" title="Link to this definition">¶</a></dt>
+<dd><p>Total number of <code class="docutils literal notranslate"><span class="pre">&lt;object&gt;</span></code> resources.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.InspectResult.num_triangles_total">
+<span class="sig-name descname"><span class="pre">num_triangles_total</span></span><a class="headerlink" href="#io_mesh_3mf.api.InspectResult.num_triangles_total" title="Link to this definition">¶</a></dt>
+<dd><p>Sum of all triangle counts across objects.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.InspectResult.num_vertices_total">
+<span class="sig-name descname"><span class="pre">num_vertices_total</span></span><a class="headerlink" href="#io_mesh_3mf.api.InspectResult.num_vertices_total" title="Link to this definition">¶</a></dt>
+<dd><p>Sum of all vertex counts across objects.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.InspectResult.part_subtypes">
+<span class="sig-name descname"><span class="pre">part_subtypes</span></span><a class="headerlink" href="#io_mesh_3mf.api.InspectResult.part_subtypes" title="Link to this definition">¶</a></dt>
+<dd><p>Per-part subtype info from <code class="docutils literal notranslate"><span class="pre">model_settings.config</span></code>
+(Orca/BambuStudio only).  Each entry is a dict with keys:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;part_id&quot;</span></code> — part ID string</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;subtype&quot;</span></code> — <code class="docutils literal notranslate"><span class="pre">&quot;normal_part&quot;</span></code> | <code class="docutils literal notranslate"><span class="pre">&quot;modifier_part&quot;</span></code> |
+<code class="docutils literal notranslate"><span class="pre">&quot;support_enforcer&quot;</span></code> | <code class="docutils literal notranslate"><span class="pre">&quot;support_blocker&quot;</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;name&quot;</span></code> — part name (or <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> if unnamed)</p></li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)">list</a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)">dict</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.InspectResult.warnings">
+<span class="sig-name descname"><span class="pre">warnings</span></span><a class="headerlink" href="#io_mesh_3mf.api.InspectResult.warnings" title="Link to this definition">¶</a></dt>
+<dd><p>Accumulated warnings during inspection.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)">list</a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="import">
+<h2>Import<a class="headerlink" href="#import" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.import_3mf">
+<span class="sig-name descname"><span class="pre">import_3mf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filepath</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">global_scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">import_materials</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'MATERIALS'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reuse_materials</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">import_location</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'KEEP'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">origin_to_geometry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'KEEP'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid_spacing</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto_smooth</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto_smooth_angle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.5236</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normal_shading</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">paint_uv_method</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'SMART'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">paint_texture_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scene_unit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'KEEP'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_collection</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">on_progress</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">on_warning</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">on_object_created</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#io_mesh_3mf.api.ImportResult" title="io_mesh_3mf.api.ImportResult"><span class="pre">ImportResult</span></a></span></span><a class="reference internal" href="_modules/io_mesh_3mf/api.html#import_3mf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#io_mesh_3mf.api.import_3mf" title="Link to this definition">¶</a></dt>
+<dd><p>Import a 3MF file into the current Blender scene.</p>
+<p>This is the headless/programmatic counterpart to the <code class="docutils literal notranslate"><span class="pre">Import3MF</span></code>
+operator.  It skips UI-specific behaviour (progress bars, camera zoom,
+paint popups) but runs the exact same import pipeline.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>filepath</strong> – Path to the <code class="docutils literal notranslate"><span class="pre">.3mf</span></code> file to import.</p></li>
+<li><p><strong>global_scale</strong> – Scale multiplier (default 1.0).</p></li>
+<li><p><strong>import_materials</strong> – <code class="docutils literal notranslate"><span class="pre">&quot;MATERIALS&quot;</span></code> | <code class="docutils literal notranslate"><span class="pre">&quot;PAINT&quot;</span></code> | <code class="docutils literal notranslate"><span class="pre">&quot;NONE&quot;</span></code>.</p></li>
+<li><p><strong>reuse_materials</strong> – Reuse existing Blender materials by name/color.</p></li>
+<li><p><strong>import_location</strong> – <code class="docutils literal notranslate"><span class="pre">&quot;ORIGIN&quot;</span></code> | <code class="docutils literal notranslate"><span class="pre">&quot;CURSOR&quot;</span></code> | <code class="docutils literal notranslate"><span class="pre">&quot;KEEP&quot;</span></code> | <code class="docutils literal notranslate"><span class="pre">&quot;GRID&quot;</span></code>.</p></li>
+<li><p><strong>origin_to_geometry</strong> – <code class="docutils literal notranslate"><span class="pre">&quot;KEEP&quot;</span></code> | <code class="docutils literal notranslate"><span class="pre">&quot;CENTER&quot;</span></code> | <code class="docutils literal notranslate"><span class="pre">&quot;BOTTOM&quot;</span></code>.</p></li>
+<li><p><strong>grid_spacing</strong> – Spacing between objects in grid layout mode.</p></li>
+<li><p><strong>auto_smooth</strong> – Apply Smooth by Angle modifier to imported objects.
+Retained for compatibility; <code class="docutils literal notranslate"><span class="pre">normal_shading</span></code> takes precedence when
+provided.</p></li>
+<li><p><strong>auto_smooth_angle</strong> – Maximum angle (radians) for smooth shading
+(default 0.5236 = 30 degrees).</p></li>
+<li><p><strong>normal_shading</strong> – <code class="docutils literal notranslate"><span class="pre">&quot;OFF&quot;</span></code> (flat), <code class="docutils literal notranslate"><span class="pre">&quot;SMOOTH&quot;</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">&quot;AUTO_SMOOTH&quot;</span></code>. <code class="docutils literal notranslate"><span class="pre">None</span></code> preserves the previous API behavior.</p></li>
+<li><p><strong>paint_uv_method</strong> – <code class="docutils literal notranslate"><span class="pre">&quot;SMART&quot;</span></code> (default) or <code class="docutils literal notranslate"><span class="pre">&quot;LIGHTMAP&quot;</span></code>.
+Smart UV groups adjacent faces; Lightmap gives each face unique space.</p></li>
+<li><p><strong>paint_texture_size</strong> – Override texture resolution (0 = auto).</p></li>
+<li><p><strong>scene_unit</strong> – set the Blender scene unit after import.
+<code class="docutils literal notranslate"><span class="pre">&quot;KEEP&quot;</span></code> (default) leaves scene units unchanged.
+<code class="docutils literal notranslate"><span class="pre">&quot;FILE&quot;</span></code> sets units to match the unit declared in the 3MF file.
+Any Blender length unit identifier (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;MILLIMETERS&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;INCHES&quot;</span></code>) sets it directly.</p></li>
+<li><p><strong>target_collection</strong> – Name of an existing Blender collection to place
+imported objects into.  If <em>None</em>, objects are added to the active
+collection.  If the named collection does not exist it will be created
+and linked to the scene.</p></li>
+<li><p><strong>on_progress</strong> – optional <code class="docutils literal notranslate"><span class="pre">(percentage:</span> <span class="pre">int,</span> <span class="pre">message:</span> <span class="pre">str)</span></code> callback.</p></li>
+<li><p><strong>on_warning</strong> – optional <code class="docutils literal notranslate"><span class="pre">(message:</span> <span class="pre">str)</span></code> callback fired for each warning.</p></li>
+<li><p><strong>on_object_created</strong> – optional callback fired after each Blender
+object is built.  Receives <code class="docutils literal notranslate"><span class="pre">(blender_object,</span> <span class="pre">resource_id)</span></code> arguments.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#io_mesh_3mf.api.ImportResult" title="io_mesh_3mf.api.ImportResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImportResult</span></code></a> with status, loaded count, and object list.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="export">
+<h2>Export<a class="headerlink" href="#export" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.export_3mf">
+<span class="sig-name descname"><span class="pre">export_3mf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filepath</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">objects</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_selection</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">export_hidden</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip_disabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">global_scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_mesh_modifiers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coordinate_precision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">9</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compression_level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_orca_format</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'AUTO'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_components</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flatten_hierarchy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mmu_slicer_format</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'ORCA'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subdivision_depth</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">7</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slicer_profile</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'NONE'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thumbnail_mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'AUTO'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thumbnail_resolution</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">256</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thumbnail_image</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plate_per_material</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">split_assemblies_by_material</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">project_template</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">object_settings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">on_progress</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">on_warning</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_progress_window</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">progress_mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'NONE'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#io_mesh_3mf.api.ExportResult" title="io_mesh_3mf.api.ExportResult"><span class="pre">ExportResult</span></a></span></span><a class="reference internal" href="_modules/io_mesh_3mf/api.html#export_3mf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#io_mesh_3mf.api.export_3mf" title="Link to this definition">¶</a></dt>
+<dd><p>Export Blender objects to a 3MF file.</p>
+<p>This is the headless/programmatic counterpart to the <code class="docutils literal notranslate"><span class="pre">Export3MF</span></code>
+operator.  It skips UI-specific behaviour by default, but the browser
+progress card can be requested via <em>show_progress_window</em>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>filepath</strong> – Destination path for the <code class="docutils literal notranslate"><span class="pre">.3mf</span></code> file.</p></li>
+<li><p><strong>objects</strong> – Explicit list of <code class="docutils literal notranslate"><span class="pre">bpy.types.Object</span></code> to export.
+If <em>None</em>, falls back to <code class="docutils literal notranslate"><span class="pre">use_selection</span></code> logic or all scene objects.</p></li>
+<li><p><strong>use_selection</strong> – Export selected objects only (ignored when <em>objects</em> is given).</p></li>
+<li><p><strong>export_hidden</strong> – Include hidden objects.</p></li>
+<li><p><strong>skip_disabled</strong> – Skip objects disabled for rendering (camera icon)
+and objects in excluded/hidden collections (default <em>True</em>).</p></li>
+<li><p><strong>global_scale</strong> – Scale multiplier (default 1.0).</p></li>
+<li><p><strong>use_mesh_modifiers</strong> – Apply modifiers before exporting.</p></li>
+<li><p><strong>coordinate_precision</strong> – Decimal precision for vertex coordinates.</p></li>
+<li><p><strong>compression_level</strong> – ZIP deflate compression level (0–9, default 3).
+0 = no compression (fastest, largest), 9 = max compression (slowest,
+smallest). 3 balances speed and file size.</p></li>
+<li><p><strong>use_orca_format</strong> – <code class="docutils literal notranslate"><span class="pre">&quot;AUTO&quot;</span></code> | <code class="docutils literal notranslate"><span class="pre">&quot;STANDARD&quot;</span></code> | <code class="docutils literal notranslate"><span class="pre">&quot;PAINT&quot;</span></code>.
+<code class="docutils literal notranslate"><span class="pre">AUTO</span></code> (default) detects materials and paint data, choosing the
+best exporter automatically.  <code class="docutils literal notranslate"><span class="pre">STANDARD</span></code> always uses the
+spec-compliant StandardExporter with proper component instancing.
+<code class="docutils literal notranslate"><span class="pre">PAINT</span></code> forces segmentation export.  When <em>project_template</em> or
+<em>object_settings</em> is provided, the Orca exporter is used
+automatically even in <code class="docutils literal notranslate"><span class="pre">AUTO</span></code> mode. Plate assignments,
+<em>plate_per_material</em>, and <code class="docutils literal notranslate"><span class="pre">3mf_assembly</span></code> property groups also
+select Orca in <code class="docutils literal notranslate"><span class="pre">AUTO</span></code>; explicit Standard and Prusa exports warn
+when those settings are ignored.</p></li>
+<li><p><strong>use_components</strong> – Use component instances for linked duplicates.</p></li>
+<li><p><strong>flatten_hierarchy</strong> – When <em>True</em>, child meshes parented to an Empty
+are written directly as top-level build items with their combined
+world transform instead of wrapped in a component container.  Some
+printing services reject files that use 3MF <code class="docutils literal notranslate"><span class="pre">&lt;component&gt;</span></code>
+references; enable this to maximize compatibility.  Default <em>False</em>
+because it discards the parent–child hierarchy.</p></li>
+<li><p><strong>mmu_slicer_format</strong> – <code class="docutils literal notranslate"><span class="pre">&quot;ORCA&quot;</span></code> | <code class="docutils literal notranslate"><span class="pre">&quot;PRUSA&quot;</span></code> (only relevant when
+<em>use_orca_format</em> is <code class="docutils literal notranslate"><span class="pre">&quot;PAINT&quot;</span></code>).</p></li>
+<li><p><strong>subdivision_depth</strong> – Maximum recursive subdivision depth for paint
+segmentation (4–10, default 7). Higher = finer detail but slower.</p></li>
+<li><p><strong>slicer_profile</strong> – Name of a saved slicer profile to embed in the
+archive (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;My</span> <span class="pre">Bambu</span> <span class="pre">X1C</span> <span class="pre">Profile&quot;</span></code>), or <code class="docutils literal notranslate"><span class="pre">&quot;NONE&quot;</span></code> (default)
+to omit profile data.  The profile must exist in the addon’s slicer
+profile storage.  Only applied by the Orca and Prusa exporters.</p></li>
+<li><p><strong>thumbnail_mode</strong> – <code class="docutils literal notranslate"><span class="pre">&quot;AUTO&quot;</span></code> (render clean preview), <code class="docutils literal notranslate"><span class="pre">&quot;CUSTOM&quot;</span></code>
+(use <em>thumbnail_image</em>), or <code class="docutils literal notranslate"><span class="pre">&quot;NONE&quot;</span></code> (no thumbnail).</p></li>
+<li><p><strong>thumbnail_resolution</strong> – Width and height in pixels for AUTO mode
+(default 256).</p></li>
+<li><p><strong>thumbnail_image</strong> – Absolute path to an image file for CUSTOM mode.</p></li>
+<li><p><strong>plate_per_material</strong> – Orca/Bambu only.  Put each material on its own
+plate (Orca’s auto-arrange with “allow multiple materials on a single
+plate” off).  Objects or assemblies with a <code class="docutils literal notranslate"><span class="pre">3mf_plate</span></code> custom
+property keep that plate.  Default <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+<li><p><strong>split_assemblies_by_material</strong> – With <em>plate_per_material</em>, split an
+assembly that has several materials into one sub-assembly per
+material (assembled positions are preserved).  When <code class="docutils literal notranslate"><span class="pre">False</span></code> a mixed
+assembly stays whole on its own plate.  Default <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
+<li><p><strong>project_template</strong> – Absolute path to a JSON file to use as the Orca
+<code class="docutils literal notranslate"><span class="pre">project_settings.config</span></code> instead of the built-in template.  The
+addon loads this file, patches <code class="docutils literal notranslate"><span class="pre">filament_colour</span></code> and resizes
+filament arrays to match the export, then writes it to the archive.
+If the file does not exist or is invalid JSON, a warning is logged
+and the built-in template is used as a fallback.  Only relevant for
+Orca/BambuStudio exports (<code class="docutils literal notranslate"><span class="pre">mmu_slicer_format=&quot;ORCA&quot;</span></code>).</p></li>
+<li><p><strong>object_settings</strong> – <p>Per-object Orca Slicer setting overrides.
+A dict mapping <code class="docutils literal notranslate"><span class="pre">bpy.types.Object</span></code> instances to dicts of
+<code class="docutils literal notranslate"><span class="pre">{setting_key:</span> <span class="pre">value_string}</span></code> pairs.  These are written as
+<code class="docutils literal notranslate"><span class="pre">&lt;metadata&gt;</span></code> entries in <code class="docutils literal notranslate"><span class="pre">model_settings.config</span></code> so that Orca
+applies different print settings to individual objects.  Keys are
+passed through without validation — any valid Orca setting key
+(e.g. <code class="docutils literal notranslate"><span class="pre">&quot;layer_height&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;wall_loops&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;sparse_infill_speed&quot;</span></code>)
+is accepted.  Objects not present in this dict use project defaults.</p>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">object_settings</span><span class="o">=</span><span class="p">{</span>
+    <span class="n">supports_obj</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">&quot;layer_height&quot;</span><span class="p">:</span> <span class="s2">&quot;0.12&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;wall_loops&quot;</span><span class="p">:</span> <span class="s2">&quot;2&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;sparse_infill_speed&quot;</span><span class="p">:</span> <span class="s2">&quot;50&quot;</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="c1"># other objects use project defaults</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</p></li>
+<li><p><strong>on_progress</strong> – optional <code class="docutils literal notranslate"><span class="pre">(percentage:</span> <span class="pre">int,</span> <span class="pre">message:</span> <span class="pre">str)</span></code> callback.</p></li>
+<li><p><strong>on_warning</strong> – optional <code class="docutils literal notranslate"><span class="pre">(message:</span> <span class="pre">str)</span></code> callback for warnings.</p></li>
+<li><p><strong>show_progress_window</strong> – Deprecated, has no effect.</p></li>
+<li><p><strong>progress_mode</strong> – <p>Controls whether to show the in-viewport progress bar.</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;NONE&quot;</span></code> (default) — no indicator.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;AUTO&quot;</span></code> | <code class="docutils literal notranslate"><span class="pre">&quot;VIEWPORT&quot;</span></code> — show the in-viewport bar based on
+operation size.</p></li>
+</ul>
+<p>The <em>on_progress</em> callback fires regardless of this setting.</p>
+</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#io_mesh_3mf.api.ExportResult" title="io_mesh_3mf.api.ExportResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExportResult</span></code></a> with status, written count, and filepath.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="inspect">
+<h2>Inspect<a class="headerlink" href="#inspect" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.inspect_3mf">
+<span class="sig-name descname"><span class="pre">inspect_3mf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filepath</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#io_mesh_3mf.api.InspectResult" title="io_mesh_3mf.api.InspectResult"><span class="pre">InspectResult</span></a></span></span><a class="reference internal" href="_modules/io_mesh_3mf/api.html#inspect_3mf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#io_mesh_3mf.api.inspect_3mf" title="Link to this definition">¶</a></dt>
+<dd><p>Inspect a 3MF file without importing anything into Blender.</p>
+<p>Opens the archive, parses the XML model file(s), and returns a
+summary of objects, materials, textures, metadata, and extensions.
+No Blender objects, meshes, or materials are created.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>filepath</strong> – Path to the <code class="docutils literal notranslate"><span class="pre">.3mf</span></code> file.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#io_mesh_3mf.api.InspectResult" title="io_mesh_3mf.api.InspectResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">InspectResult</span></code></a> with archive metadata and statistics.</p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">info</span> <span class="o">=</span> <span class="n">inspect_3mf</span><span class="p">(</span><span class="s2">&quot;model.3mf&quot;</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">info</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="s2">&quot;OK&quot;</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="n">info</span><span class="o">.</span><span class="n">objects</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">obj</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">obj</span><span class="p">[</span><span class="s1">&#39;num_triangles&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> tris&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="batch-operations">
+<h2>Batch Operations<a class="headerlink" href="#batch-operations" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.batch_import">
+<span class="sig-name descname"><span class="pre">batch_import</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filepaths</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><span class="pre">Sequence</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">on_progress</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">on_warning</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">on_object_created</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">import_kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#io_mesh_3mf.api.ImportResult" title="io_mesh_3mf.api.ImportResult"><span class="pre">ImportResult</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/io_mesh_3mf/api.html#batch_import"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#io_mesh_3mf.api.batch_import" title="Link to this definition">¶</a></dt>
+<dd><p>Import multiple 3MF files in sequence with per-file error isolation.</p>
+<p>Each file is imported independently — a failure in one file does not
+prevent the others from being processed.  All keyword arguments
+supported by <a class="reference internal" href="#io_mesh_3mf.api.import_3mf" title="io_mesh_3mf.api.import_3mf"><code class="xref py py-func docutils literal notranslate"><span class="pre">import_3mf()</span></code></a> can be passed via <code class="docutils literal notranslate"><span class="pre">**import_kwargs</span></code>
+and will be applied to every file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>filepaths</strong> – Sequence of <code class="docutils literal notranslate"><span class="pre">.3mf</span></code> file paths to import.</p></li>
+<li><p><strong>on_progress</strong> – optional global progress callback.  Receives
+<code class="docutils literal notranslate"><span class="pre">(percentage,</span> <span class="pre">message)</span></code> where percentage spans 0-100 across
+<em>all</em> files.</p></li>
+<li><p><strong>on_warning</strong> – Warning callback forwarded to each <a class="reference internal" href="#io_mesh_3mf.api.import_3mf" title="io_mesh_3mf.api.import_3mf"><code class="xref py py-func docutils literal notranslate"><span class="pre">import_3mf()</span></code></a> call.</p></li>
+<li><p><strong>on_object_created</strong> – Object-created callback forwarded to each call.</p></li>
+<li><p><strong>import_kwargs</strong> – Keyword arguments forwarded to <a class="reference internal" href="#io_mesh_3mf.api.import_3mf" title="io_mesh_3mf.api.import_3mf"><code class="xref py py-func docutils literal notranslate"><span class="pre">import_3mf()</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>list of <a class="reference internal" href="#io_mesh_3mf.api.ImportResult" title="io_mesh_3mf.api.ImportResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImportResult</span></code></a>, one per input file (same order).</p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">results</span> <span class="o">=</span> <span class="n">batch_import</span><span class="p">(</span>
+    <span class="p">[</span><span class="s2">&quot;a.3mf&quot;</span><span class="p">,</span> <span class="s2">&quot;b.3mf&quot;</span><span class="p">,</span> <span class="s2">&quot;c.3mf&quot;</span><span class="p">],</span>
+    <span class="n">import_materials</span><span class="o">=</span><span class="s2">&quot;PAINT&quot;</span><span class="p">,</span>
+    <span class="n">target_collection</span><span class="o">=</span><span class="s2">&quot;Imports&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">num_loaded</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">results</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Imported </span><span class="si">{</span><span class="n">total</span><span class="si">}</span><span class="s2"> objects total&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="io_mesh_3mf.api.batch_export">
+<span class="sig-name descname"><span class="pre">batch_export</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">items</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><span class="pre">Sequence</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">on_progress</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">on_warning</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">export_kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#io_mesh_3mf.api.ExportResult" title="io_mesh_3mf.api.ExportResult"><span class="pre">ExportResult</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/io_mesh_3mf/api.html#batch_export"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#io_mesh_3mf.api.batch_export" title="Link to this definition">¶</a></dt>
+<dd><p>Export multiple 3MF files in sequence with per-file error isolation.</p>
+<p>Each item is a <code class="docutils literal notranslate"><span class="pre">(filepath,</span> <span class="pre">objects)</span></code> tuple.  If <em>objects</em> is <code class="docutils literal notranslate"><span class="pre">None</span></code>,
+the export falls back to the <code class="docutils literal notranslate"><span class="pre">use_selection</span></code> / all-scene logic from
+<a class="reference internal" href="#io_mesh_3mf.api.export_3mf" title="io_mesh_3mf.api.export_3mf"><code class="xref py py-func docutils literal notranslate"><span class="pre">export_3mf()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>items</strong> – Sequence of <code class="docutils literal notranslate"><span class="pre">(filepath,</span> <span class="pre">objects_or_None)</span></code> tuples.</p></li>
+<li><p><strong>on_progress</strong> – optional global progress callback.</p></li>
+<li><p><strong>on_warning</strong> – Warning callback forwarded to each <a class="reference internal" href="#io_mesh_3mf.api.export_3mf" title="io_mesh_3mf.api.export_3mf"><code class="xref py py-func docutils literal notranslate"><span class="pre">export_3mf()</span></code></a> call.</p></li>
+<li><p><strong>export_kwargs</strong> – Keyword arguments forwarded to <a class="reference internal" href="#io_mesh_3mf.api.export_3mf" title="io_mesh_3mf.api.export_3mf"><code class="xref py py-func docutils literal notranslate"><span class="pre">export_3mf()</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>list of <a class="reference internal" href="#io_mesh_3mf.api.ExportResult" title="io_mesh_3mf.api.ExportResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExportResult</span></code></a>, one per item (same order).</p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cubes</span> <span class="o">=</span> <span class="p">[</span><span class="n">o</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">objects</span> <span class="k">if</span> <span class="s2">&quot;Cube&quot;</span> <span class="ow">in</span> <span class="n">o</span><span class="o">.</span><span class="n">name</span><span class="p">]</span>
+<span class="n">spheres</span> <span class="o">=</span> <span class="p">[</span><span class="n">o</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">bpy</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">objects</span> <span class="k">if</span> <span class="s2">&quot;Sphere&quot;</span> <span class="ow">in</span> <span class="n">o</span><span class="o">.</span><span class="n">name</span><span class="p">]</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">batch_export</span><span class="p">([</span>
+    <span class="p">(</span><span class="s2">&quot;cubes.3mf&quot;</span><span class="p">,</span> <span class="n">cubes</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;spheres.3mf&quot;</span><span class="p">,</span> <span class="n">spheres</span><span class="p">),</span>
+<span class="p">],</span> <span class="n">use_orca_format</span><span class="o">=</span><span class="s2">&quot;AUTO&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="callback-types">
+<h2>Callback Types<a class="headerlink" href="#callback-types" title="Link to this heading">¶</a></h2>
+<p>The following type aliases describe the callback signatures accepted by
+the import/export functions:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">ProgressCallback</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">Callable[[int,</span> <span class="pre">str],</span> <span class="pre">None]</span></code> — receives <code class="docutils literal notranslate"><span class="pre">(percentage,</span> <span class="pre">message)</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">WarningCallback</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">Callable[[str],</span> <span class="pre">None]</span></code> — receives a warning message string.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ObjectCreatedCallback</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">Callable[[Any,</span> <span class="pre">str],</span> <span class="pre">None]</span></code> — receives <code class="docutils literal notranslate"><span class="pre">(blender_object,</span> <span class="pre">resource_id)</span></code>.</p>
+</dd>
+</dl>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="discovery.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">API Discovery</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="recipes.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Recipes</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2025, Jack
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Core API</a><ul>
+<li><a class="reference internal" href="#version-capabilities">Version &amp; Capabilities</a><ul>
+<li><a class="reference internal" href="#io_mesh_3mf.api.API_VERSION"><code class="docutils literal notranslate"><span class="pre">API_VERSION</span></code></a></li>
+<li><a class="reference internal" href="#io_mesh_3mf.api.API_VERSION_STRING"><code class="docutils literal notranslate"><span class="pre">API_VERSION_STRING</span></code></a></li>
+<li><a class="reference internal" href="#io_mesh_3mf.api.API_CAPABILITIES"><code class="docutils literal notranslate"><span class="pre">API_CAPABILITIES</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#result-dataclasses">Result Dataclasses</a><ul>
+<li><a class="reference internal" href="#io_mesh_3mf.api.ImportResult"><code class="docutils literal notranslate"><span class="pre">ImportResult</span></code></a><ul>
+<li><a class="reference internal" href="#io_mesh_3mf.api.ImportResult.status"><code class="docutils literal notranslate"><span class="pre">ImportResult.status</span></code></a></li>
+<li><a class="reference internal" href="#io_mesh_3mf.api.ImportResult.num_loaded"><code class="docutils literal notranslate"><span class="pre">ImportResult.num_loaded</span></code></a></li>
+<li><a class="reference internal" href="#io_mesh_3mf.api.ImportResult.objects"><code class="docutils literal notranslate"><span class="pre">ImportResult.objects</span></code></a></li>
+<li><a class="reference internal" href="#io_mesh_3mf.api.ImportResult.warnings"><code class="docutils literal notranslate"><span class="pre">ImportResult.warnings</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#io_mesh_3mf.api.ExportResult"><code class="docutils literal notranslate"><span class="pre">ExportResult</span></code></a><ul>
+<li><a class="reference internal" href="#io_mesh_3mf.api.ExportResult.status"><code class="docutils literal notranslate"><span class="pre">ExportResult.status</span></code></a></li>
+<li><a class="reference internal" href="#io_mesh_3mf.api.ExportResult.num_written"><code class="docutils literal notranslate"><span class="pre">ExportResult.num_written</span></code></a></li>
+<li><a class="reference internal" href="#io_mesh_3mf.api.ExportResult.filepath"><code class="docutils literal notranslate"><span class="pre">ExportResult.filepath</span></code></a></li>
+<li><a class="reference internal" href="#io_mesh_3mf.api.ExportResult.warnings"><code class="docutils literal notranslate"><span class="pre">ExportResult.warnings</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#io_mesh_3mf.api.InspectResult"><code class="docutils literal notranslate"><span class="pre">InspectResult</span></code></a><ul>
+<li><a class="reference internal" href="#io_mesh_3mf.api.InspectResult.status"><code class="docutils literal notranslate"><span class="pre">InspectResult.status</span></code></a></li>
+<li><a class="reference internal" href="#io_mesh_3mf.api.InspectResult.error_message"><code class="docutils literal notranslate"><span class="pre">InspectResult.error_message</span></code></a></li>
+<li><a class="reference internal" href="#io_mesh_3mf.api.InspectResult.unit"><code class="docutils literal notranslate"><span class="pre">InspectResult.unit</span></code></a></li>
+<li><a class="reference internal" href="#io_mesh_3mf.api.InspectResult.metadata"><code class="docutils literal notranslate"><span class="pre">InspectResult.metadata</span></code></a></li>
+<li><a class="reference internal" href="#io_mesh_3mf.api.InspectResult.objects"><code class="docutils literal notranslate"><span class="pre">InspectResult.objects</span></code></a></li>
+<li><a class="reference internal" href="#io_mesh_3mf.api.InspectResult.materials"><code class="docutils literal notranslate"><span class="pre">InspectResult.materials</span></code></a></li>
+<li><a class="reference internal" href="#io_mesh_3mf.api.InspectResult.textures"><code class="docutils literal notranslate"><span class="pre">InspectResult.textures</span></code></a></li>
+<li><a class="reference internal" href="#io_mesh_3mf.api.InspectResult.extensions_used"><code class="docutils literal notranslate"><span class="pre">InspectResult.extensions_used</span></code></a></li>
+<li><a class="reference internal" href="#io_mesh_3mf.api.InspectResult.vendor_format"><code class="docutils literal notranslate"><span class="pre">InspectResult.vendor_format</span></code></a></li>
+<li><a class="reference internal" href="#io_mesh_3mf.api.InspectResult.archive_files"><code class="docutils literal notranslate"><span class="pre">InspectResult.archive_files</span></code></a></li>
+<li><a class="reference internal" href="#io_mesh_3mf.api.InspectResult.num_objects"><code class="docutils literal notranslate"><span class="pre">InspectResult.num_objects</span></code></a></li>
+<li><a class="reference internal" href="#io_mesh_3mf.api.InspectResult.num_triangles_total"><code class="docutils literal notranslate"><span class="pre">InspectResult.num_triangles_total</span></code></a></li>
+<li><a class="reference internal" href="#io_mesh_3mf.api.InspectResult.num_vertices_total"><code class="docutils literal notranslate"><span class="pre">InspectResult.num_vertices_total</span></code></a></li>
+<li><a class="reference internal" href="#io_mesh_3mf.api.InspectResult.part_subtypes"><code class="docutils literal notranslate"><span class="pre">InspectResult.part_subtypes</span></code></a></li>
+<li><a class="reference internal" href="#io_mesh_3mf.api.InspectResult.warnings"><code class="docutils literal notranslate"><span class="pre">InspectResult.warnings</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#import">Import</a><ul>
+<li><a class="reference internal" href="#io_mesh_3mf.api.import_3mf"><code class="docutils literal notranslate"><span class="pre">import_3mf()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#export">Export</a><ul>
+<li><a class="reference internal" href="#io_mesh_3mf.api.export_3mf"><code class="docutils literal notranslate"><span class="pre">export_3mf()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#inspect">Inspect</a><ul>
+<li><a class="reference internal" href="#io_mesh_3mf.api.inspect_3mf"><code class="docutils literal notranslate"><span class="pre">inspect_3mf()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#batch-operations">Batch Operations</a><ul>
+<li><a class="reference internal" href="#io_mesh_3mf.api.batch_import"><code class="docutils literal notranslate"><span class="pre">batch_import()</span></code></a></li>
+<li><a class="reference internal" href="#io_mesh_3mf.api.batch_export"><code class="docutils literal notranslate"><span class="pre">batch_export()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#callback-types">Callback Types</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=06f1c677"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>

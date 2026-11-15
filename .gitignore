@@ -1,2 +1,9 @@
 # I like to store old releases in my project folder for this project.
 releases
+/.github/chatmodes
+/.github/prompts
+*.pyc
+*.zip
+!/tests/resources/empty_archive.zip
+docs/_build/
+/ReferenceFiles

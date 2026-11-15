@@ -1,32 +1,158 @@
-Contributing
-====
-Contributions to this repository are encouraged. This document describes ways in which you can contribute to the development of the add-on.
+# Contributing
 
-Development is currently done through [Github](https://github.com/Ghostkeeper/Blender3mfFormat).
+Thanks for your interest in contributing to **Blender 3MF Format**.
 
-Bug reports
-----
-No software is free of bugs. Not this one either. The 3MF specifications claim to be human-readable and unambiguous but there are some details in the specification that prove otherwise. (Good example: It's not allowed to have an object resource that contains both a mesh and a component.) Likely there will be many tiny details that are wrong by this specification. If you find one, please search through the [existing issues](https://github.com/Ghostkeeper/Blender3mfFormat/issues) to see if someone else already reported it. If so, you can add to that discussion. If not, you can [create a new issue](https://github.com/Ghostkeeper/Blender3mfFormat/issues/new/choose).
+This addon provides comprehensive **3MF Core Spec v1.4.0** import/export for Blender 5.0+ (minimum Blender 4.2+), with multi-material paint support for Orca Slicer, BambuStudio, PrusaSlicer, and SuperSlicer. It's a complete modernization of the original add-on (created by Ghostkeeper) with a focus on **correctness, spec compliance, and predictable import/export behavior**.
 
-In the issue report, please provide full reproduction steps, the expected behaviour and the desired behaviour, and if relevant any 3MF files you are loading or have saved. If the 3MF files contain private intellectual property that you wouldn't like to post online, please say so and we can perhaps transfer it via e-mail.
+## Where development happens
 
-Feature requests
-----
-Requesting features is easy. Again, please search through the [existing issues](https://github.com/Ghostkeeper/Blender3mfFormat/issues) first. If the feature hasn't been requested before, you can [create a new issue](https://github.com/Ghostkeeper/Blender3mfFormat/issues/new/choose). Please describe clearly what you'd like the add-on to do.
+Development and issue tracking happens in this repository.
 
-The scope of this add-on is purely to load and save 3MF files. Adjustments to the data should be kept to an absolute minimum when saving or loading. Any transformations to the data are therefore out of scope.
+Historical upstream (no longer maintained):
 
-Pull requests
-----
-If you'd like to improve this add-on yourself you are free to do so under the constraints of its [license](https://github.com/Ghostkeeper/Blender3mfFormat/blob/master/LICENSE.md). This license is copyleft, requiring you to publish any changes that you distribute. Good practice is also to submit your changes upstream to this repository in the form of a pull request. The maintainer of the add-on will then review the changes. If they are deemed appropriate, they will be included with a next publication of the add-on.
+- https://github.com/Ghostkeeper/Blender3mfFormat
 
-These are a couple of things we'd like you to pay attention to when contributing a pull request:
-* There is an extensive testing suite. If you modify or add any code, please ensure that the tests still succeed. You can run the tests locally by running `python3 -m unittest test` from the root directory (or usually `python -m unittest test` on Windows). The tests will also automatically run upon submitting a pull request so you will be alerted there too if the tests fail.
-* The aim is to keep the testing suite extensive for the important parts. This doesn't mean that 100% coverage is absolutely required, but it does mean that most features involving the import or export of 3MF data will need to be tested automatically. This keeps the add-on maintainable for the future and enforces better code structures. The tests need to mock the Blender API away, so code that is basically just a concatenation of Blender API calls won't need to be tested. For the rest, please allow everyone to test your changes automatically.
-* This add-on maintains [Blender's code style rules](https://wiki.blender.org/wiki/Style_Guide/Python). That means it's PEP-8, and that enum-style string constants need to use single quotes (`'`), while other strings use double quotes.
-* Please leave the updating of the change log to the maintainer.
-* Please write useful commit messages! Github's web interface allows editing files and by default fills in the useless commit message of "Modified file.py". These commit messages are not useful at all and you might as well not use any version control then. Please describe the changes you made to these files. If the changes are just to some Markdown files it's not that much of an issue but it's important to keep up the good practices.
+## What to contribute
 
-Pull requests that add tests or documentation are welcome too. Writing tests is thankless and useful work. Writing documentation is an important learning step for new engineers who like to feel how it is to contribute to an existing repository.
+Good contributions include:
 
-Reviewing and testing other people's pull requests is another way in which you could contribute.
+- Fixes for Blender 4.2+ / 5.0+ API changes / regressions
+- 3MF import/export correctness fixes (especially edge cases)
+- Test coverage (unit or integration)
+- Documentation improvements (README, API docs, copilot instructions)
+- MMU Paint Suite improvements (paint panel, texture handling)
+- Small quality-of-life improvements that don't change file semantics
+- Triangle Sets / Materials Extension support improvements
+
+Non-goals (usually):
+
+- "Opinionated" transformations of scene data on import/export
+- Silent data loss or auto-fixing invalid files without clearly reporting it
+- Large refactors without a clear benefit or test coverage
+- Breaking changes to the public API (`api.py`) without strong justification
+
+## Bug reports
+
+Before opening a new issue, please search existing issues first.
+
+When reporting a bug, include:
+
+1. **Blender version** (e.g. 4.2.x LTS / 5.0.x - primary dev version is 5.0)
+2. **OS** (Windows/macOS/Linux) and relevant hardware notes
+3. **Steps to reproduce** (a minimal, reliable recipe)
+4. **Expected vs actual behavior**
+5. **Logs / traceback** (copy/paste from the system console, accessible via Window → Toggle System Console)
+6. If relevant, a **minimal .3mf sample file**
+7. For paint/segmentation issues: screenshots of the texture or face colors
+
+If your file contains sensitive data, don't post it publicly. Instead, try to reproduce the issue with a sanitized/minimal file.
+
+## Feature requests
+
+Feature requests are welcome, but please keep the scope aligned with the project:
+
+- The add-on's purpose is to **load and save 3MF files**.
+- Changes that modify geometry/materials beyond what the format requires should be kept minimal.
+
+When requesting a feature, describe:
+
+- The user problem being solved
+- Why it belongs in the add-on (vs being handled elsewhere)
+- Any references to the 3MF spec or examples from other tools
+
+## Pull requests
+
+Pull requests are welcome.
+
+### Basic workflow
+
+1. Fork the repo
+2. Create a feature branch
+3. Make your changes
+4. Run tests (see below)
+5. Open a PR with a clear description and screenshots/files when relevant
+
+### Testing requirements
+
+This project has **unit tests** and **integration tests**. All tests run in **real Blender headless mode** — no mocking. They require Blender's Python interpreter.
+
+GitHub Actions runs the code-style check and both test suites on every push and pull request.
+The test matrix uses Ubuntu 24.04 with the latest patch releases of Blender 4.5 LTS, Blender 5.2 LTS,
+and the latest stable Blender release. Blender downloads are cached by exact version; the latest
+stable release may coincide with one of the LTS entries.
+
+#### Run all tests (recommended before submitting PR)
+
+Windows (PowerShell):
+
+```powershell
+python tests/run_all_tests.py
+```
+
+This spawns separate Blender processes for unit and integration tests, reporting pass/fail for both suites.
+To use a particular Blender installation, pass `--blender <path>` or set the `BLENDER_EXE`
+environment variable.
+
+#### Unit tests only
+
+Tests for individual functions (colors, segmentation codec, XML parsing, units, etc.) without creating Blender objects:
+
+```powershell
+blender --background --factory-startup --python-exit-code 1 -noaudio -q --python tests/run_unit_tests.py
+```
+
+Located in `tests/unit/`
+
+#### Integration tests only
+
+End-to-end tests that create real Blender objects, import/export `.3mf` files, and validate materials/geometry:
+
+```powershell
+blender --background --factory-startup --python-exit-code 1 -noaudio -q --python tests/run_tests.py
+```
+
+Located in `tests/integration/`
+
+Test resources (sample files) are in `tests/resources/` and `tests/resources/3mf_consortium/`
+
+**Note:** The individual test suites require Blender's Python. The master runner uses system Python
+to launch Blender, which must be on your PATH unless `--blender` or `BLENDER_EXE` is set.
+
+### Code style and architecture
+
+- Follow [Blender's Python style guide](https://wiki.blender.org/wiki/Style_Guide/Python)
+- PEP-8 compatible (`<pep8 compliant>` in headers)
+- Keep changes focused and readable
+- Prefer adding tests for bug fixes and behavior changes
+
+**Architecture notes:**
+
+- **Context dataclasses** — `ImportContext` / `ExportContext` replace mutable operator state. All helpers take `ctx` as first arg.
+- **NO `logging` module** — use `common.logging` (`debug()`, `warn()`, `error()`) exclusively. Python's `logging` does nothing in Blender.
+- **NO `print()` calls** — use `debug()` for dev output, `warn()`/`error()` for real issues.
+- **Cache Blender strings** before XML ops — Python may GC the C string behind `blender_object.name`
+- **Blender properties can't start with `_`** — use `3mf_` prefix for custom properties
+- **Sub-package imports** — use `from ..common import ...` for common utilities
+- See `.github/copilot-instructions.md` for full architecture documentation
+
+### Commit messages
+
+Write meaningful commit messages. Avoid generic messages like “Update file” or “Fix stuff”.
+
+Good examples:
+
+- `Fix material slot indexing when exporting empty slots`
+- `Update import operator for Blender 4.2 depsgraph API`
+
+### Changelog
+
+Please don't update `CHANGELOG.md` unless you're asked to. Maintainers will handle release notes.
+
+## Reviewing PRs is also contributing
+
+If you're not ready to code, you can still help by:
+
+- Trying the add-on on your Blender version and reporting results
+- Testing PR branches
+- Improving docs
+- Sharing minimal repro files for tricky import/export bugs
